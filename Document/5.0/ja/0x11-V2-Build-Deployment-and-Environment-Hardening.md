@@ -21,16 +21,16 @@
 
 ## V2.2 環境の堅牢化 (Environment Hardening)
 
-This section covers compiler and OS-level exploit mitigations that must be enabled in production builds to raise the cost of memory corruption exploitation.
+このセクションは、メモリ破損の悪用のコストを高めるために本番ビルドで有効にしなければならない、コンパイラと OS レベルの悪用緩和策をカバーします。
 
 | # | 説明 | レベル | ソース |
 |---|------|:------:|--------|
-| V2.2.1 | Verify that compiler and linker flags enable all available exploit mitigations, including stack canaries, stack randomization, and data execution prevention, and that the build fails on unsafe pointer, memory, format string, integer, or string operations. | 1 | TASVS |
-| V2.2.2 | Verify that the application binary enables Address Space Layout Randomization (ASLR) by being compiled as a position-independent executable (PIE) with a high-entropy base address. | 1 | New |
-| V2.2.3 | Verify that Data Execution Prevention (DEP/NX) is enforced for all executable modules, preventing code execution from data segments. | 1 | New |
-| V2.2.4 | Verify that Control Flow Integrity (CFI) protections are enabled where supported by the compiler toolchain, such as Control Flow Guard (CFG) on Windows or CFI on Clang/LLVM. | 2 | New |
-| V2.2.5 | Verify that hardware-assisted exploit mitigations (such as Intel CET shadow stacks or ARM PAC/BTI) are enabled for builds targeting platforms that support them. | 3 | New |
-| V2.2.6 | Verify that the application does not disable or weaken OS-level security features at runtime (e.g., calling SetProcessDEPPolicy to disable DEP, marking memory as RWX without justification). | 2 | New |
+| V2.2.1 | コンパイラやリンカのフラグが、スタックカナリア、スタックのランダム化、データ実行防止など、すべての利用可能なエクスプロイト緩和策を有効にしていること、および、ビルドが、安全でないポインタ、メモリ、書式文字列、整数、文字列の操作で失敗することを検証します。 | 1 | TASVS |
+| V2.2.2 | アプリケーションバイナリが、高エントロピーのベースアドレスを備えた位置独立実行形式 (PIE) としてコンパイルされることにより、アドレス空間配置のランダム化 (ASLR) を有効にしていることを検証します。 | 1 | New |
+| V2.2.3 | データ実行防止 (DEP/NX) がすべての実行可能モジュールに適用されており、データセグメントからのコード実行を防止していることを検証します。 | 1 | New |
+| V2.2.4 | Control Flow Integrity (CFI) が、Windows 上の Control Flow Guard (CFG) や Clang/LLVM 上の Control Flow Integrity (CFI) などの、コンパイラツールチェーンによってサポートされている場合に有効にしていることを検証します。 | 2 | New |
+| V2.2.5 | ハードウェア支援のエクスプロイト緩和策 (Intel CET シャドウスタックや ARM PAC/BTI など) が、それらをサポートするプラットフォームを対象とするビルドにおいて、有効にされていることを検証します。 | 3 | New |
+| V2.2.6 | アプリケーションが実行時に OS レベルのセキュリティ機能を無効にしたり弱めたりしていないことを検証します (例: SetProcessDEPPolicy を呼び出して DEP を無効にする、メモリを正当性なしで RWX としてマークする)。 | 2 | New |
 
 ## V2.3 インストールとアップデートのセキュリティ (Installation and Update Security)
 
