@@ -18,6 +18,7 @@
 | V2.1.6 | 製品ビルドが、デバッグシンボル、詳細なエラー文字列、開発者クレデンシャルの埋め込みを含まないこと検証します。 | 1 | New |
 | V2.1.7 | リリースされるバイナリおよびインストーラが適切で有効期間内にある証明書を用いてコード署名されていること、および、署名鍵がハードウェア (HSM または同等のもの) によって保護されていることを検証します。 | 2 | New |
 | V2.1.8 | ビルドシステムが、依存関係を完全性ハッシュでピン留めし、内部パッケージに対してプライベートレジストリを優先的に使用することで、依存関係混乱攻撃から保護されていることを検証します。 | 2 | New |
+| V2.1.9 | Verify that application source code and build configurations do not contain hardcoded secrets (such as API keys, connection strings, code-signing or notarization credentials, symbol-server tokens, or package-registry credentials), and that build-time secrets are injected ephemerally from a dedicated secrets management solution. | 2 | New |
 
 ## V2.2 環境の堅牢化 (Environment Hardening)
 
