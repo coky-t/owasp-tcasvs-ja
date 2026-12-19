@@ -25,6 +25,16 @@ TCASVS はウェブアプリケーション向けの [OWASP Application Security
 | V5 | [暗号技術 (Cryptography)](5.0/ja/0x14-V5-Cryptography.md) |
 | V6 | [ネットワーク通信 (Network Communication)](5.0/ja/0x15-V6-Network-Communication.md) |
 
+### Translations
+
+Community translations help make the TCASVS accessible to architects, developers, and security testers around the world. While we validate structural and requirement parity automatically, we rely on native speakers in the OWASP community to author, review, and refine translations.
+
+If you would like to contribute a new language, join an in-progress translation team, or help review an existing translation, see the [Translations section of CONTRIBUTING.md](CONTRIBUTING.md#translations) and check [open translation issues](https://github.com/OWASP/TCASVS/issues?q=is%3Aissue+label%3Atranslation).
+
+In-progress translations:
+
+- **Canadian French / Français (Canada) (`fr-ca`)** — initial v5.0 translation in review
+
 ## プロジェクトリーダーとワーキンググループ
 
 本プロジェクトは [Dave Hanson](https://github.com/JeffreyShran) と [Samuel Aubert](https://github.com/matreurai) が主導し、Bentley Systems の AppSec チームの元メンバーおよび現メンバーである [Einaras Bartkus](https://github.com/eb-bsi), [Thomas Chauchefoin](https://www.linkedin.com/in/thomaschauchefoin), [John Cotter](https://www.linkedin.com/in/john-cotter-40338612/) が支援しています。
