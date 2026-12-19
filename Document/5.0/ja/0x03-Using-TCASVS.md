@@ -2,25 +2,33 @@
 
 ## シッククライアントアプリケーションセキュリティ検証レベル
 
-TCASVS は三つのセキュリティ検証レベルを定義しており、各レベルは深さと厳しさを増していきます。
+The TCASVS defines three priority-based security verification levels, with each level increasing in depth and rigour. Following the OWASP ASVS 5.0 philosophy, levels are allocated primarily by balancing **risk reduction against implementation effort**, rather than by dictating which assessment technique must be used or prescribing rigid rules tied solely to data categories. Organizations should start at Level 1 to establish a critical first-layer baseline and progress toward higher levels according to their application's threat exposure, maturity, and user expectations.
 
-### TCASVS レベル 1 — 基準 (Baseline)
+### Verification Methodology and the Fallacy of Testability
 
-レベル 1 はすべてのシッククライアントアプリケーションが満たすべき最低限のセキュリティ標準です。これは最も一般的かつ容易に悪用できる脆弱性 (ハードコードされたクレデンシャル、TLS 強制の欠如、無効化されたエクスプロイト緩和策、安全でない入力処理) を取り扱う要件に焦点を当てています。
+Earlier verification standards often equated Level 1 with "black-box" external or binary-only testing and reserved source-code and architecture review for Level 2 and above. In practice, ease of black-box testing is a poor proxy for security impact: some of the highest-impact controls (such as threat modeling, build integrity, or safe library loading) cannot be reliably verified through black-box binary inspection alone, while pure black-box testing without documentation or source access is slower and misses systemic weaknesses.
 
-レベル 1 の評価は、一般的に、自動スキャン、バイナリ解析、対象を絞った手動テストの組み合わせを通じて実施できます。
+TCASVS levels therefore define **which security controls are prioritized**, not how limited the assessor's visibility should be. Across all three levels, organizations and verifiers are strongly encouraged to use **hybrid verification**—combining architecture and documentation review, source-code and build-configuration inspection, automated tooling, and dynamic/binary testing—to achieve accurate, repeatable assurance.
 
-### TCASVS レベル 2 — 標準 (Standard)
+### TCASVS Level 1 — First-Layer Baseline
 
-レベル 2 は、機密データ (PII、金融データ、健康記録) を処理したり、エンタープライズ環境で動作したり、中程度の能力を有する敵対者に直面するアプリケーションに適しています。これには、脅威モデリング、権限分離、証明書ピン留め、セキュア IPC、ランタイム完全性チェックなどの多層防御要件を追加しています。
+Level 1 represents the critical starting point and minimum first-layer defense that all thick client applications should achieve, keeping the barrier to entry practical while addressing high-likelihood endpoint risks that require few preconditions to exploit: hardcoded credentials, missing TLS or certificate validation, disabled binary exploit mitigations (ASLR, DEP), unsafe DLL/library loading, unsigned auto-updates, and injection or unsafe file/IPC input handling.
 
-レベル 2 評価には、ソースコードやデバッグシンボル、アーキテクチャドキュメントへのアクセス、徹底したセキュリティレビュープロセスを必要とします。
+Level 1 is not restricted to controls verifiable via black-box binary testing; verifying Level 1 effectively may draw on architecture documentation, build configurations, source code, and runtime testing.
 
-### TCASVS レベル 3 — 高度 (Advanced)
+### TCASVS Level 2 — Standard
 
-レベル 3 は、ローカル OS が信頼できない、熟練した敵対者による標的型攻撃が想定される、あるいは侵害されると甚大な被害につながる、敵対的な環境で動作するアプリケーションに予約されています。これは、DRM、アンチチート、金融取引、重要インフラストラクチャ制御、機密データを扱うアプリケーションを含みます。
+Level 2 is the target that most thick client applications should strive to achieve. It builds on Level 1 to address broader, more complex, or multi-step thick-client attack scenarios, including structured threat modeling with data flow diagrams, source and build-pipeline secret hygiene, privilege separation and sandboxing, certificate pinning, authenticated IPC, non-pageable memory protection, SAST and fuzzing in the development lifecycle, and secure key derivation and nonce management.
 
-レベル 3 では、ハードウェア支援のセキュリティ、高度な改竄耐性、カバレッジガイド型ファジング、暗号アジリティに関する要件を追加します。
+### TCASVS Level 3 — Advanced
+
+Level 3 is intended for applications requiring the highest level of security assurance—particularly those operating in hostile local environments where the endpoint OS, co-resident processes, or local user cannot be trusted, or where targeted attacks by skilled adversaries carry severe impact (such as critical infrastructure control, high-value financial trading, regulated high-assurance workloads, anti-cheat, or DRM).
+
+Level 3 adds defense-in-depth and high-effort controls including hardware-backed key isolation (TPM, Secure Enclave, HSM), hardware-assisted exploit mitigations (CET, PAC/BTI), runtime integrity self-checks and anti-debugging, coverage-guided fuzzing, and cryptographic inventory management.
+
+### Selecting a Target Level
+
+Rather than applying a rigid formula, organizations should evaluate their threat model, adversary capabilities, operational environment, and engineering maturity to choose the target level appropriate for their product—and may selectively pull individual higher-level controls (for example, hardware-backed key storage or IPC integrity) into an L1 or L2 roadmap wherever specific product risks warrant them.
 
 ## 本標準を適用するには
 
