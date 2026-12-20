@@ -25,15 +25,15 @@ TCASVS はウェブアプリケーション向けの [OWASP Application Security
 | V5 | [暗号技術 (Cryptography)](5.0/ja/0x14-V5-Cryptography.md) |
 | V6 | [ネットワーク通信 (Network Communication)](5.0/ja/0x15-V6-Network-Communication.md) |
 
-### Translations
+### 翻訳
 
-Community translations help make the TCASVS accessible to architects, developers, and security testers around the world. While we validate structural and requirement parity automatically, we rely on native speakers in the OWASP community to author, review, and refine translations.
+コミュニティの翻訳は、世界中のアーキテクト、開発者、セキュリティテスト担当者が TCASVS をアクセスしやすくなることを助けます。構造や要件の整合を自動的に検証していますが、翻訳の執筆、レビュー、改善には OWASP コミュニティのネイティブスピーカーに依存します。
 
-If you would like to contribute a new language, join an in-progress translation team, or help review an existing translation, see the [Translations section of CONTRIBUTING.md](CONTRIBUTING.md#translations) and check [open translation issues](https://github.com/OWASP/TCASVS/issues?q=is%3Aissue+label%3Atranslation).
+新しい言語への貢献、進行中の翻訳チームへの参加、既存の翻訳のレビューへの助力を行いたい場合、[CONTRIBUTING.md の翻訳セクション](https://github.com/OWASP/TCASVS/blob/main/CONTRIBUTING.md#translations) を参照し、[オープンである翻訳の問題](https://github.com/OWASP/TCASVS/issues?q=is%3Aissue+label%3Atranslation) をチェックしてください。
 
-In-progress translations:
+進行中の翻訳:
 
-- **Canadian French / Français (Canada) (`fr-ca`)** — initial v5.0 translation in review
+- **Canadian French / Français (Canada) (`fr-ca`)** — 初期の v5.0 翻訳をレビュー中
 
 ## プロジェクトリーダーとワーキンググループ
 
